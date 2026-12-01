@@ -18,7 +18,7 @@ $tmv_bild = get_theme_file_uri('assets/img/platzhalter/');
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Vom einzelnen Möbelstück bis zum kompletten Einbau: Jedes Stück wird für seinen Platz gebaut.</p>
+<p>Vom einzelnen Möbelstück bis zum kompletten Einbau: Jedes Stück wird für seinen Platz gebaut. Auch eine <a href="<?php echo esc_url(home_url('/kueche-vom-tischler/')); ?>">Küche vom Tischler</a> und <a href="<?php echo esc_url(home_url('/holztreppen/')); ?>">Holztreppen</a> entstehen in meiner Werkstatt.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

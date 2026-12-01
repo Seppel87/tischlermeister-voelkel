@@ -18,6 +18,8 @@ function tmv_dateiversion(string $pfad): string
     return file_exists($datei) ? (string) filemtime($datei) : wp_get_theme()->get('Version');
 }
 
+require_once get_theme_file_path('inc/anfrage.php');
+
 add_action('after_setup_theme', static function (): void {
     add_theme_support('wp-block-styles');
     add_theme_support('editor-styles');

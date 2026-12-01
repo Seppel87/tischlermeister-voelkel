@@ -537,10 +537,136 @@ a.tmv-textlink {
   text-underline-offset: 4px;
 }
 
-.tmv-formular {
+/* Anfrageformular */
+.tmv-anfrage {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
   background: var(--tmv-leinen);
   border-radius: 4px;
   padding: 36px;
+  scroll-margin-top: calc(var(--tmv-kopfhoehe) + 24px);
+}
+
+.tmv-anfrage p {
+  margin: 0;
+}
+
+.tmv-anfrage .tmv-feld {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tmv-anfrage .tmv-zwei {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.tmv-anfrage label {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.tmv-anfrage .tmv-optional {
+  color: var(--tmv-grau);
+}
+
+.tmv-anfrage input[type="text"],
+.tmv-anfrage input[type="email"],
+.tmv-anfrage input[type="tel"],
+.tmv-anfrage textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--tmv-linie);
+  border-radius: 2px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.tmv-anfrage textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.tmv-anfrage input:hover,
+.tmv-anfrage textarea:hover {
+  border-color: var(--tmv-eiche);
+}
+
+.tmv-anfrage input:focus,
+.tmv-anfrage textarea:focus {
+  outline: 0;
+  border-color: var(--tmv-holz);
+  box-shadow: 0 0 0 3px rgba(89, 59, 32, 0.15);
+}
+
+.tmv-anfrage input[type="file"] {
+  max-width: 100%;
+  min-height: 44px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.tmv-anfrage input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--tmv-holz);
+  background: #fff;
+  border: 1px solid var(--tmv-holz);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.tmv-anfrage .tmv-zustimmung {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tmv-anfrage .tmv-zustimmung input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--tmv-holz);
+}
+
+.tmv-anfrage .tmv-anfrage-senden {
+  margin-top: 6px;
+}
+
+.tmv-anfrage button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Feld nur für Spam-Programme, für Menschen unsichtbar */
+.tmv-anfrage .tmv-anfrage-falle {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.tmv-anfrage-hinweis {
+  padding: 14px 16px;
+  background: #fff;
+  border-left: 3px solid var(--tmv-holz);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.tmv-anfrage-hinweis.ist-fehler {
+  border-left-color: #a33a2b;
 }
 
 /* ---------- Fuß ---------- */
@@ -976,8 +1102,16 @@ a.tmv-textlink {
     font-size: 28px;
   }
 
-  .tmv-formular {
+  .tmv-anfrage {
     padding: 24px 20px;
+  }
+
+  .tmv-anfrage .tmv-zwei {
+    grid-template-columns: 1fr;
+  }
+
+  .tmv-anfrage .tmv-anfrage-senden .wp-block-button__link {
+    width: 100%;
   }
 
   .tmv-fuss-oben {

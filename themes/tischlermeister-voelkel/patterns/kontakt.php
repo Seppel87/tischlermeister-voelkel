@@ -26,16 +26,14 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"tmv-mail"} -->
-<p class="tmv-mail"><a href="mailto:naturholzhandwerk@outlook.de">naturholzhandwerk@outlook.de</a></p>
+<p class="tmv-mail"><a href="mailto:info@tischlermeister-voelkel.de">info@tischlermeister-voelkel.de</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><!-- wp:group {"className":"tmv-formular","layout":{"type":"default"}} -->
-<div class="wp-block-group tmv-formular"><!-- wp:paragraph -->
-<p>Das Anfrageformular wird hier eingebaut.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
+<div class="wp-block-column"><!-- wp:shortcode -->
+[tmv_anfrage]
+<!-- /wp:shortcode --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></section>
 <!-- /wp:group -->

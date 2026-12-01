@@ -34,7 +34,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><a href="tel:+4915221436803">0152 21436803</a><br><a href="mailto:naturholzhandwerk@outlook.de">naturholzhandwerk@outlook.de</a></p>
+<p><a href="tel:+4915221436803">0152 21436803</a><br><a href="mailto:info@tischlermeister-voelkel.de">info@tischlermeister-voelkel.de</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

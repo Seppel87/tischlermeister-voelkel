@@ -62,3 +62,56 @@ add_action('after_setup_theme', static function (): void {
     remove_theme_support('core-block-patterns');
 });
 add_filter('should_load_remote_block_patterns', '__return_false');
+
+/**
+ * Häufige Fragen als strukturierte Daten (FAQPage) ausgeben.
+ * Liest die aufklappbaren Fragen (Details-Blöcke) der aktuellen Seite aus, damit
+ * Suchmaschinen und KI-Assistenten Frage und Antwort eindeutig zuordnen können.
+ */
+add_action('wp_head', static function (): void {
+    if (!is_singular()) {
+        return;
+    }
+    $beitrag = get_queried_object();
+    if (!$beitrag instanceof WP_Post || !has_block('core/details', $beitrag)) {
+        return;
+    }
+
+    $fragen = [];
+    $sammeln = static function (array $bloecke) use (&$sammeln, &$fragen): void {
+        foreach ($bloecke as $block) {
+            if ($block['blockName'] === 'core/details'
+                && preg_match('~<summary[^>]*>(.*?)</summary>~s', $block['innerHTML'], $treffer)) {
+                $frage = trim(wp_strip_all_tags($treffer[1]));
+                $antwort = '';
+                foreach ($block['innerBlocks'] as $innen) {
+                    $antwort .= ' ' . wp_strip_all_tags(render_block($innen));
+                }
+                $antwort = trim(preg_replace('/\s+/', ' ', $antwort));
+                if ($frage !== '' && $antwort !== '') {
+                    $fragen[] = [
+                        '@type' => 'Question',
+                        'name' => $frage,
+                        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $antwort],
+                    ];
+                }
+                continue;
+            }
+            if (!empty($block['innerBlocks'])) {
+                $sammeln($block['innerBlocks']);
+            }
+        }
+    };
+    $sammeln(parse_blocks($beitrag->post_content));
+
+    if ($fragen === []) {
+        return;
+    }
+
+    echo '<script type="application/ld+json">'
+        . wp_json_encode(
+            ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $fragen],
+            JSON_UNESCAPED_UNICODE | JSON_HEX_TAG
+        )
+        . '</script>' . "\n";
+}, 20);

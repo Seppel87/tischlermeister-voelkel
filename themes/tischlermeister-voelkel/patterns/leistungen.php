@@ -52,6 +52,10 @@ $tmv_bild = get_theme_file_uri('assets/img/platzhalter/');
 
 <!-- wp:paragraph -->
 <p>Einbauschränke nach Maß, Treppen und Verkleidungen. Sauber angepasst, auch unter der Dachschräge und bis in die letzte Ecke.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"tmv-textlink"} -->
+<p class="tmv-textlink"><a href="<?php echo esc_url(home_url('/einbauschrank-nach-mass/')); ?>">Mehr zu Einbauschränken</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -80,6 +84,10 @@ $tmv_bild = get_theme_file_uri('assets/img/platzhalter/');
 
 <!-- wp:paragraph -->
 <p>Alte Möbel verdienen eine zweite Runde. Ich arbeite sie auf und erhalte ihren Charakter.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"tmv-textlink"} -->
+<p class="tmv-textlink"><a href="<?php echo esc_url(home_url('/moebel-restaurieren/')); ?>">Mehr zur Restauration</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></section>

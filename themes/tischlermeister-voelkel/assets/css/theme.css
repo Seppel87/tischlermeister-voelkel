@@ -1,0 +1,767 @@
+/*
+ * Tischlermeister Völkel – Gestaltung.
+ * Farben, Schriften und Grundabstände kommen aus der theme.json.
+ * Hier steht nur, was die einzelnen Abschnitte zusätzlich brauchen.
+ */
+
+:root {
+  --tmv-papier: var(--wp--preset--color--papier);
+  --tmv-leinen: var(--wp--preset--color--leinen);
+  --tmv-nebel: var(--wp--preset--color--nebel);
+  --tmv-holz: var(--wp--preset--color--walnuss);
+  --tmv-holz-tief: var(--wp--preset--color--walnuss-tief);
+  --tmv-eiche: var(--wp--preset--color--eiche);
+  --tmv-tinte: var(--wp--preset--color--tinte);
+  --tmv-grau: var(--wp--preset--color--gedaempft);
+  --tmv-linie: var(--wp--preset--color--linie);
+  --tmv-nacht: var(--wp--preset--color--anthrazit);
+  --tmv-abschnitt: 112px;
+  --tmv-kopfhoehe: 76px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--tmv-kopfhoehe) + 8px + var(--wp-admin--admin-bar--height, 0px));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Kopf, Inhalt und Fuß schließen ohne Lücke aneinander an. */
+.wp-site-blocks > * {
+  margin-block-start: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tmv-holz);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--tmv-eiche);
+  color: #fff;
+}
+
+.tmv-inhalt img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Wiederkehrende Bausteine ---------- */
+
+.tmv-dachzeile {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--tmv-holz);
+}
+
+.tmv-lead {
+  font-weight: 300;
+  font-size: 20px;
+  line-height: 32px;
+}
+
+.tmv-abschnitt {
+  padding-top: var(--tmv-abschnitt);
+  padding-bottom: var(--tmv-abschnitt);
+}
+
+/* Abschnitte liegen direkt aneinander, die Farbflächen wechseln ohne Spalt. */
+.tmv-inhalt .tmv-abschnitt,
+.tmv-inhalt .tmv-hero {
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+
+.tmv-kopf-block {
+  margin-bottom: 56px;
+}
+
+.tmv-kopf-block > * {
+  max-width: 40em;
+  margin-block-start: 16px;
+}
+
+.tmv-kopf-block > :first-child {
+  margin-block-start: 0;
+}
+
+.tmv-kopf-block > p:not(.tmv-dachzeile) {
+  max-width: 34em;
+  color: var(--tmv-grau);
+}
+
+.tmv-textlink a,
+a.tmv-textlink {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-underline-offset 0.2s;
+}
+
+.tmv-textlink a:hover {
+  text-underline-offset: 7px;
+}
+
+/* ---------- Knöpfe ---------- */
+
+.wp-block-button__link {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.wp-block-button__link:hover {
+  transform: translateY(-1px);
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link {
+  background: transparent;
+  color: var(--tmv-holz);
+  border: 1px solid var(--tmv-holz);
+  padding: 13px 28px;
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link:hover {
+  background: var(--tmv-holz);
+  color: #fff;
+}
+
+/* ---------- Kopfleiste ---------- */
+
+.tmv-kopfleiste {
+  position: sticky;
+  top: var(--wp-admin--admin-bar--height, 0px);
+  z-index: 50;
+  background: rgba(245, 243, 239, 0.94);
+  -webkit-backdrop-filter: saturate(1.2) blur(10px);
+  backdrop-filter: saturate(1.2) blur(10px);
+  border-bottom: 1px solid var(--tmv-linie);
+}
+
+.tmv-kopf-zeile {
+  min-height: var(--tmv-kopfhoehe);
+  gap: 16px;
+}
+
+.tmv-marke {
+  margin: 0;
+  flex: none;
+}
+
+.tmv-marke a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.tmv-marke img {
+  height: 52px;
+  width: auto;
+}
+
+.tmv-hauptnav {
+  font-size: 15px;
+}
+
+.tmv-hauptnav .wp-block-navigation__container {
+  gap: 36px;
+  align-items: center;
+}
+
+.tmv-hauptnav .wp-block-navigation-item__content {
+  position: relative;
+  color: var(--tmv-tinte);
+  padding: 12px 0;
+}
+
+.tmv-hauptnav .wp-block-navigation-item:not(.tmv-nav-knopf) .wp-block-navigation-item__content::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 1px;
+  background: var(--tmv-holz);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+
+.tmv-hauptnav .wp-block-navigation-item:not(.tmv-nav-knopf) .wp-block-navigation-item__content:hover::after {
+  transform: scaleX(1);
+}
+
+.tmv-hauptnav .tmv-nav-knopf .wp-block-navigation-item__content {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  background: var(--tmv-holz);
+  color: #fff;
+  border-radius: 2px;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color 0.2s;
+}
+
+.tmv-hauptnav .tmv-nav-knopf .wp-block-navigation-item__content:hover {
+  background: var(--tmv-holz-tief);
+}
+
+/* Aufgeklapptes Menü auf dem Handy */
+.tmv-hauptnav .wp-block-navigation__responsive-container.is-menu-open {
+  background: var(--tmv-papier);
+  color: var(--tmv-tinte);
+  padding: 24px;
+}
+
+.tmv-hauptnav .is-menu-open .wp-block-navigation__container {
+  gap: 0;
+  align-items: stretch;
+  width: 100%;
+}
+
+.tmv-hauptnav .is-menu-open .wp-block-navigation-item {
+  width: 100%;
+}
+
+.tmv-hauptnav .is-menu-open .wp-block-navigation-item:not(.tmv-nav-knopf) .wp-block-navigation-item__content {
+  display: block;
+  width: 100%;
+  font-size: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--tmv-linie);
+}
+
+.tmv-hauptnav .is-menu-open .tmv-nav-knopf {
+  margin-top: 24px;
+}
+
+.tmv-hauptnav .is-menu-open .tmv-nav-knopf .wp-block-navigation-item__content {
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  font-size: 14px;
+}
+
+/* ---------- Hero ---------- */
+
+.tmv-hero {
+  background: var(--tmv-nebel);
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.tmv-hero-spalten.wp-block-columns {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 72px;
+  margin-bottom: 0;
+}
+
+.tmv-hero-bild {
+  position: relative;
+  margin: 0;
+}
+
+.tmv-hero-bild img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* Feiner Winkel aus Eiche unten links am Bild */
+.tmv-hero-bild::after {
+  content: "";
+  position: absolute;
+  left: -16px;
+  bottom: -16px;
+  width: 38%;
+  height: 38%;
+  border-left: 1px solid var(--tmv-eiche);
+  border-bottom: 1px solid var(--tmv-eiche);
+  pointer-events: none;
+}
+
+.tmv-hero-text > * {
+  margin-block-start: 24px;
+}
+
+.tmv-hero-text > :first-child {
+  margin-block-start: 0;
+}
+
+.tmv-hero-text .tmv-lead {
+  max-width: 28em;
+}
+
+.tmv-hero-text .wp-block-buttons {
+  gap: 12px 16px;
+  margin-block-start: 32px;
+}
+
+.tmv-merkmale {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--tmv-eiche);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tmv-holz);
+}
+
+/* ---------- Raster (Leistungen, Projekte, Ablauf) ---------- */
+
+.tmv-raster.wp-block-columns {
+  display: grid;
+  gap: 48px 24px;
+  margin-bottom: 0;
+}
+
+.tmv-raster-4.wp-block-columns {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tmv-raster-3.wp-block-columns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tmv-karte > *,
+.tmv-projekt > *,
+.tmv-schritt > * {
+  margin-block-start: 16px;
+}
+
+.tmv-karte > :first-child,
+.tmv-projekt > :first-child,
+.tmv-schritt > :first-child {
+  margin-block-start: 0;
+}
+
+.tmv-bildrahmen {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--tmv-leinen);
+}
+
+.tmv-bildrahmen img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+.tmv-karte:hover .tmv-bildrahmen img,
+.tmv-projekt:hover .tmv-bildrahmen img {
+  transform: scale(1.04);
+}
+
+.tmv-karte .tmv-textlink {
+  font-size: 15px;
+  margin-block-start: 8px;
+}
+
+/* Projekte */
+.tmv-projekte {
+  background: var(--tmv-leinen);
+}
+
+.tmv-projekt .tmv-bildrahmen {
+  border-radius: 0;
+}
+
+.tmv-projekt .tmv-meta {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--tmv-grau);
+  margin-block-start: 4px;
+}
+
+/* Ablauf */
+.tmv-ablauf {
+  background: var(--tmv-nebel);
+}
+
+.tmv-schritte.wp-block-columns {
+  gap: 32px 24px;
+}
+
+.tmv-schritt {
+  border-top: 1px solid var(--tmv-eiche);
+  padding-top: 24px;
+}
+
+.tmv-schritt > * {
+  margin-block-start: 8px;
+}
+
+.tmv-schritt .tmv-nr {
+  font-weight: 300;
+  font-size: 34px;
+  line-height: 42px;
+  color: var(--tmv-holz);
+}
+
+/* ---------- Über mich ---------- */
+
+.tmv-ueber-spalten.wp-block-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 460px) 1fr;
+  align-items: center;
+  gap: 72px;
+  margin-bottom: 0;
+}
+
+.tmv-portraet {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(160deg, #e4ddd2, #d5cbbc);
+  color: var(--tmv-grau);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.tmv-portraet::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(89, 59, 32, 0.25);
+  pointer-events: none;
+}
+
+/* Sobald ein echtes Foto eingesetzt ist, füllt es den Rahmen. */
+.tmv-portraet:has(img) {
+  padding: 0;
+  background: none;
+}
+
+.tmv-portraet img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tmv-ueber-text > * {
+  margin-block-start: 24px;
+  max-width: 34em;
+}
+
+.tmv-ueber-text > :first-child {
+  margin-block-start: 0;
+}
+
+.tmv-signatur {
+  margin-block-start: 32px;
+  font-size: 20px;
+  line-height: 32px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--tmv-holz);
+}
+
+.tmv-ueber-text > .tmv-signatur-klein {
+  margin-block-start: 0;
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--tmv-grau);
+}
+
+/* ---------- Kontakt ---------- */
+
+.tmv-kontakt-spalten.wp-block-columns {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: start;
+  gap: 72px;
+  margin-bottom: 0;
+}
+
+.tmv-kontakt-text > * {
+  margin-block-start: 24px;
+}
+
+.tmv-kontakt-text > :first-child {
+  margin-block-start: 0;
+}
+
+.tmv-kontakt-text > p {
+  max-width: 28em;
+}
+
+.tmv-kontakt-text a {
+  text-decoration: none;
+}
+
+.tmv-kontakt-text > .tmv-tel {
+  margin-block-start: 32px;
+  font-weight: 300;
+  font-size: 32px;
+  line-height: 48px;
+}
+
+.tmv-kontakt-text > .tmv-mail {
+  margin-block-start: 0;
+  font-weight: 300;
+  font-size: 20px;
+  line-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+.tmv-kontakt-text > .tmv-mail a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.tmv-formular {
+  background: var(--tmv-leinen);
+  border-radius: 4px;
+  padding: 36px;
+}
+
+/* ---------- Fuß ---------- */
+
+.tmv-fuss {
+  background: var(--tmv-nacht);
+  color: var(--tmv-papier);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.tmv-fuss-oben {
+  padding-top: 72px;
+  padding-bottom: 48px;
+}
+
+.tmv-fuss-spalten.wp-block-columns {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 32px 48px;
+  margin-bottom: 0;
+}
+
+.tmv-fuss-marke {
+  margin: 0;
+}
+
+.tmv-fuss-marke img {
+  height: 72px;
+  width: auto;
+}
+
+.tmv-fuss .tmv-fuss-claim {
+  margin-block-start: 20px;
+  max-width: 22em;
+  color: #bdb5aa;
+}
+
+.tmv-fuss h4 {
+  margin: 0 0 12px;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--tmv-eiche);
+}
+
+.tmv-fuss-spalten p {
+  margin-block-start: 0;
+  line-height: 30px;
+}
+
+.tmv-fuss a {
+  color: var(--tmv-papier);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.tmv-fuss a:hover {
+  color: var(--tmv-eiche);
+}
+
+.tmv-fuss-unten {
+  margin-block-start: 0;
+  border-top: 1px solid rgba(245, 243, 239, 0.14);
+  padding-top: 20px;
+  padding-bottom: 24px;
+  color: #bdb5aa;
+  font-size: 13px;
+}
+
+.tmv-fuss-zeile {
+  gap: 8px 24px;
+}
+
+.tmv-fuss-zeile p {
+  margin: 0;
+}
+
+/* ---------- Normale Unterseiten (Impressum, Datenschutz …) ---------- */
+
+.tmv-seite {
+  padding-bottom: var(--tmv-abschnitt);
+}
+
+.tmv-seitentitel {
+  padding-top: 72px;
+  padding-bottom: 32px;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1020px) {
+  :root {
+    --tmv-abschnitt: 88px;
+  }
+
+  .tmv-hero-spalten.wp-block-columns {
+    gap: 48px;
+  }
+
+  .tmv-raster-4.wp-block-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tmv-ueber-spalten.wp-block-columns,
+  .tmv-kontakt-spalten.wp-block-columns {
+    gap: 48px;
+  }
+
+  .tmv-fuss-spalten.wp-block-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tmv-hauptnav .wp-block-navigation__container {
+    gap: 24px;
+  }
+}
+
+/* ---------- Handy ---------- */
+
+@media (max-width: 780px) {
+  :root {
+    --tmv-abschnitt: 64px;
+    --tmv-kopfhoehe: 64px;
+  }
+
+  .tmv-marke img {
+    height: 36px;
+  }
+
+  .tmv-hero {
+    padding-top: 32px;
+    padding-bottom: 56px;
+  }
+
+  .tmv-hero-spalten.wp-block-columns {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .tmv-hero-bild::after {
+    display: none;
+  }
+
+  .tmv-lead {
+    font-size: 18px;
+    line-height: 29px;
+  }
+
+  .tmv-hero-text .wp-block-buttons,
+  .tmv-hero-text .wp-block-button,
+  .tmv-hero-text .wp-block-button__link {
+    width: 100%;
+  }
+
+  .tmv-merkmale {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .tmv-kopf-block {
+    margin-bottom: 36px;
+  }
+
+  .tmv-raster-4.wp-block-columns,
+  .tmv-raster-3.wp-block-columns {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .tmv-bildrahmen img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .tmv-projekt .tmv-bildrahmen img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .tmv-ueber-spalten.wp-block-columns,
+  .tmv-kontakt-spalten.wp-block-columns {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .tmv-portraet {
+    max-width: 360px;
+  }
+
+  .tmv-kontakt-text > .tmv-tel {
+    font-size: 28px;
+  }
+
+  .tmv-formular {
+    padding: 24px 20px;
+  }
+
+  .tmv-fuss-oben {
+    padding-top: 56px;
+  }
+
+  .tmv-fuss-spalten.wp-block-columns {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .tmv-seitentitel {
+    padding-top: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

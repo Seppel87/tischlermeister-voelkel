@@ -7,16 +7,58 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+/**
+ * Versionsnummer für Stylesheets: Änderungszeit der Datei, damit nach einem Deploy
+ * kein alter Stand aus dem Browser-Cache kommt.
+ */
+function tmv_dateiversion(string $pfad): string
+{
+    $datei = get_theme_file_path($pfad);
+
+    return file_exists($datei) ? (string) filemtime($datei) : wp_get_theme()->get('Version');
+}
+
 add_action('after_setup_theme', static function (): void {
     add_theme_support('wp-block-styles');
     add_theme_support('editor-styles');
+    // Der Editor zeigt die Seite so, wie sie vorn aussieht.
+    add_editor_style('assets/css/theme.css');
 });
 
 add_action('wp_enqueue_scripts', static function (): void {
     wp_enqueue_style(
-        'tmv-style',
-        get_stylesheet_uri(),
+        'tmv-theme',
+        get_theme_file_uri('assets/css/theme.css'),
         [],
-        wp_get_theme()->get('Version')
+        tmv_dateiversion('assets/css/theme.css')
     );
 });
+
+// Eigene Kategorie, unter der Manuel die Abschnitts-Vorlagen im Editor findet.
+add_action('init', static function (): void {
+    register_block_pattern_category('tmv', [
+        'label' => 'Naturholzhandwerk',
+    ]);
+});
+
+// Die beiden Schriftschnitte, die sofort sichtbar sind, früh laden.
+add_action('wp_head', static function (): void {
+    foreach (['300', '400'] as $schnitt) {
+        printf(
+            '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+            esc_url(get_theme_file_uri("assets/fonts/open-sans-latin-{$schnitt}-normal.woff2"))
+        );
+    }
+}, 1);
+
+// Schlank halten: Emoji-Skript und fremde Block-Vorlagen braucht diese Seite nicht.
+add_action('init', static function (): void {
+    remove_action('wp_head', 'print_emoji_detection_script', 7);
+    remove_action('wp_print_styles', 'print_emoji_styles');
+    remove_action('admin_print_scripts', 'print_emoji_detection_script');
+    remove_action('admin_print_styles', 'print_emoji_styles');
+});
+add_action('after_setup_theme', static function (): void {
+    remove_theme_support('core-block-patterns');
+});
+add_filter('should_load_remote_block_patterns', '__return_false');

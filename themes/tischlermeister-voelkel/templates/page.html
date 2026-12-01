@@ -1,8 +1,11 @@
-<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"tmv-kopfleiste"} /-->
 
-<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
-<main class="wp-block-group"><!-- wp:post-title {"level":1} /-->
+<!-- wp:group {"tagName":"main","className":"tmv-inhalt tmv-seite","layout":{"type":"default"}} -->
+<main class="wp-block-group tmv-inhalt tmv-seite"><!-- wp:group {"className":"tmv-seitentitel","layout":{"type":"constrained"}} -->
+<div class="wp-block-group tmv-seitentitel"><!-- wp:post-title {"level":1} /--></div>
+<!-- /wp:group -->
+
 <!-- wp:post-content {"layout":{"type":"constrained"}} /--></main>
 <!-- /wp:group -->
 
-<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"tmv-fuss"} /-->

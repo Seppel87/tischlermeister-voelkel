@@ -50,6 +50,9 @@ jobs:
           set net:reconnect-interval-base 5
           set xfer:use-temp-file true
           open --env-password -u "$FTP_USER" "ftp://$FTP_SERVER"
+          # Erzwingt den Login sofort und zeigt das Startverzeichnis (erwartet: Inhalt von wp-content/).
+          # Ohne diese Zeile wuerde ein falscher Login im Testlauf nicht auffallen.
+          ls
           mirror --reverse --verbose --no-perms --no-umask ${1:-} \
             -x '(^|/)\.DS_Store$' -x '\.log$' \
             ./themes/ ./themes/

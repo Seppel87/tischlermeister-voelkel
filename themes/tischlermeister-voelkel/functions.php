@@ -18,7 +18,15 @@ function tmv_dateiversion(string $pfad): string
     return file_exists($datei) ? (string) filemtime($datei) : wp_get_theme()->get('Version');
 }
 
-require_once get_theme_file_path('inc/anfrage.php');
+// Zusatzmodule laden. Die Prüfung verhindert einen Seitenausfall, falls während eines
+// Deploys diese Datei schon oben ist, das Modul aber noch nicht.
+foreach (['inc/anfrage.php'] as $tmv_modul) {
+    $tmv_pfad = get_theme_file_path($tmv_modul);
+    if (is_readable($tmv_pfad)) {
+        require_once $tmv_pfad;
+    }
+}
+unset($tmv_modul, $tmv_pfad);
 
 add_action('after_setup_theme', static function (): void {
     add_theme_support('wp-block-styles');

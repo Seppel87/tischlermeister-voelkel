@@ -548,6 +548,11 @@ a.tmv-textlink {
   scroll-margin-top: calc(var(--tmv-kopfhoehe) + 24px);
 }
 
+.tmv-anfrage,
+.tmv-anfrage * {
+  box-sizing: border-box;
+}
+
 .tmv-anfrage p {
   margin: 0;
 }

@@ -49,6 +49,9 @@ jobs:
           set net:max-retries 3
           set net:reconnect-interval-base 5
           set xfer:use-temp-file true
+          # Erst die Unterordner, dann die Dateien im Hauptordner des Themes. So ist ein neues
+          # Modul schon oben, bevor functions.php es laedt, und style.css (Versionsnummer) kommt zuletzt.
+          set mirror:order "*/"
           open --env-password -u "$FTP_USER" "ftp://$FTP_SERVER"
           # Erzwingt den Login sofort und zeigt das Startverzeichnis (erwartet: Inhalt von wp-content/).
           # Ohne diese Zeile wuerde ein falscher Login im Testlauf nicht auffallen.

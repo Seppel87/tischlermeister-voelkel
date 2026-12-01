@@ -21,11 +21,11 @@ $tmv_bild = get_theme_file_uri('assets/img/platzhalter/');
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1} -->
-<h1 class="wp-block-heading">Aus Holz wird Zuhause.</h1>
+<h1 class="wp-block-heading">Aus Holz wird Zuhause. Ihre Tischlerei im Raum Bautzen.</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"tmv-lead"} -->
-<p class="tmv-lead">Möbel und Einbauten aus massivem Holz – in meiner Werkstatt geplant, von Hand gebaut und bei Ihnen passgenau montiert.</p>
+<p class="tmv-lead">Möbel nach Maß und Einbauten aus massivem Holz – in meiner Werkstatt geplant, von Hand gebaut und bei Ihnen passgenau montiert.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

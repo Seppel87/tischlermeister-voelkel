@@ -14,7 +14,7 @@ $tmv_bild = get_theme_file_uri('assets/img/platzhalter/');
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Was in meiner Werkstatt entsteht</h2>
+<h2 class="wp-block-heading">Möbel nach Maß, Innenausbau und Restauration</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -29,7 +29,7 @@ $tmv_bild = get_theme_file_uri('assets/img/platzhalter/');
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Maßmöbel</h3>
+<h3 class="wp-block-heading">Möbel nach Maß</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -37,7 +37,7 @@ $tmv_bild = get_theme_file_uri('assets/img/platzhalter/');
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"tmv-textlink"} -->
-<p class="tmv-textlink"><a href="<?php echo esc_url(home_url('/massmoebel/')); ?>">Mehr zu Maßmöbeln</a></p>
+<p class="tmv-textlink"><a href="<?php echo esc_url(home_url('/moebel-nach-mass/')); ?>">Mehr zu Möbeln nach Maß</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -47,11 +47,11 @@ $tmv_bild = get_theme_file_uri('assets/img/platzhalter/');
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Innenausbau</h3>
+<h3 class="wp-block-heading">Innenausbau und Einbauschränke</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Einbauschränke, Treppen und Verkleidungen. Sauber angepasst, auch unter der Schräge und bis in die letzte Ecke.</p>
+<p>Einbauschränke nach Maß, Treppen und Verkleidungen. Sauber angepasst, auch unter der Dachschräge und bis in die letzte Ecke.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -75,7 +75,7 @@ $tmv_bild = get_theme_file_uri('assets/img/platzhalter/');
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Restauration</h3>
+<h3 class="wp-block-heading">Möbel restaurieren</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->

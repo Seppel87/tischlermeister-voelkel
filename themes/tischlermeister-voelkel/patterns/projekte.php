@@ -14,7 +14,7 @@ $tmv_bild = get_theme_file_uri('assets/img/platzhalter/');
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Stücke, die schon ein Zuhause haben</h2>
+<h2 class="wp-block-heading">Maßmöbel und Einbauschränke aus meiner Werkstatt</h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 

@@ -22,11 +22,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Handwerk mit Herz und Holz.</h2>
+<h2 class="wp-block-heading">Tischlermeister Manuel Völkel</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Ich bin Manuel Völkel, Tischlermeister. In meiner Werkstatt entstehen Möbel und Einbauten aus massivem Holz – vom ersten Entwurf bis zur Montage aus einer Hand.</p>
+<p>Handwerk mit Herz und Holz: In meiner Werkstatt im Raum Bautzen entstehen Möbel und Einbauten aus massivem Holz – vom ersten Entwurf bis zur Montage aus einer Hand.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->

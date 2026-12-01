@@ -14,11 +14,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Erzählen Sie mir von Ihrem Vorhaben.</h2>
+<h2 class="wp-block-heading">Ihr Tischler für Bautzen und Umgebung</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Ein paar Zeilen und gern ein Foto vom Raum reichen für den Anfang. Ich melde mich bei Ihnen.</p>
+<p>Erzählen Sie mir von Ihrem Vorhaben. Ein paar Zeilen und gern ein Foto vom Raum reichen für den Anfang, ich melde mich bei Ihnen.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"tmv-tel"} -->

@@ -13,7 +13,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Vom Gespräch zum fertigen Stück</h2>
+<h2 class="wp-block-heading">So entsteht Ihr Möbelstück nach Maß</h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 

@@ -1,0 +1,71 @@
+name: Deploy zu All-Inkl
+
+# Laeuft automatisch bei jedem Push auf main (echter Upload).
+# Manuell: Actions -> "Deploy zu All-Inkl" -> Run workflow, Standard ist dort ein Testlauf.
+on:
+  workflow_dispatch:
+    inputs:
+      testlauf:
+        description: "Nur Testlauf (nichts wird hochgeladen)"
+        type: boolean
+        default: true
+  push:
+    branches: [main, master]
+
+concurrency:
+  group: deploy-live
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_USER: ${{ secrets.FTP_USER }}
+      LFTP_PASSWORD: ${{ secrets.FTP_PASS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: lftp installieren
+        run: command -v lftp >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq lftp)
+
+      - name: Deploy-Skript schreiben
+        run: |
+          cat > "$RUNNER_TEMP/deploy.sh" <<'SH'
+          #!/usr/bin/env bash
+          # Aufruf: deploy.sh [--dry-run]
+          # Laedt themes/ und mu-plugins/ per FTPS (explizites TLS) in das Startverzeichnis
+          # des FTP-Benutzers. Das Startverzeichnis ist wp-content/ der WordPress-Installation.
+          # Auf dem Server wird nie etwas geloescht.
+          set -euo pipefail
+          : "${FTP_SERVER:?Secret FTP_SERVER fehlt}" "${FTP_USER:?Secret FTP_USER fehlt}" "${LFTP_PASSWORD:?Secret FTP_PASS fehlt}"
+          lftp <<LFTP
+          set cmd:fail-exit true
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate true
+          set ftp:passive-mode true
+          set net:timeout 30
+          set net:max-retries 3
+          set net:reconnect-interval-base 5
+          set xfer:use-temp-file true
+          open --env-password -u "$FTP_USER" "ftp://$FTP_SERVER"
+          mirror --reverse --verbose --no-perms --no-umask ${1:-} \
+            -x '(^|/)\.DS_Store$' -x '\.log$' \
+            ./themes/ ./themes/
+          mirror --reverse --verbose --no-perms --no-umask ${1:-} \
+            -x '(^|/)\.DS_Store$' -x '(^|/)\.gitkeep$' -x '\.log$' \
+            ./mu-plugins/ ./mu-plugins/
+          bye
+          LFTP
+          SH
+          sed -i 's/^          //' "$RUNNER_TEMP/deploy.sh"
+          chmod +x "$RUNNER_TEMP/deploy.sh"
+
+      # Prueft Login, Verzeichnisliste und Datenkanal, bevor irgendetwas geschrieben wird.
+      - name: Testlauf (zeigt, was hochgeladen wuerde)
+        run: '"$RUNNER_TEMP/deploy.sh" --dry-run'
+
+      - name: Upload per FTPS
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.testlauf) }}
+        run: '"$RUNNER_TEMP/deploy.sh"'

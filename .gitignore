@@ -1,0 +1,20 @@
+# macOS / IDE
+.DS_Store
+.idea/
+
+# Logs & Debug
+*.log
+
+# Deploy-Status
+.ftp-deploy-sync-state.json
+
+# Dateien, die Claude als Vorschau in den Projektordner legt, gehoeren nicht ins Repo
+Claude outputs/
+
+# Im Repo liegen nur das eigene Theme und eigene mu-plugins.
+# WordPress-Core, fremde Plugins, Uploads und Datenbank leben nur auf dem Server.
+uploads/
+plugins/
+languages/
+upgrade/
+cache/

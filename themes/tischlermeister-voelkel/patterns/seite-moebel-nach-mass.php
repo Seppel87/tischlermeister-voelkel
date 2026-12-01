@@ -1,9 +1,9 @@
 <?php
 /**
- * Title: Leistungsseite komplett
- * Slug: tmv/leistungsseite
+ * Title: Leistungsseite – Möbel nach Maß
+ * Slug: tmv/seite-moebel-nach-mass
  * Categories: tmv
- * Description: Aufbau einer Leistungsseite: Einstieg, Übersicht, Bild mit Text, Beispiele, häufige Fragen und Aufruf zur Anfrage.
+ * Description: Kompletter Inhalt der Seite, als Ausgangspunkt zum Anlegen oder Wiederherstellen.
  * Post Types: page
  */
 $tmv_bild = get_theme_file_uri('assets/img/platzhalter/');

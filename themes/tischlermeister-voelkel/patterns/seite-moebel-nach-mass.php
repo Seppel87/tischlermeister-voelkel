@@ -276,6 +276,10 @@ $tmv_bild = get_theme_file_uri('assets/img/platzhalter/');
 <!-- /wp:group --></section>
 <!-- /wp:group -->
 
+<!-- wp:shortcode -->
+[tmv_blog_passend leistung="moebel-nach-mass"]
+<!-- /wp:shortcode -->
+
 <!-- wp:group {"tagName":"section","align":"full","className":"tmv-aufruf","layout":{"type":"constrained","contentSize":"1200px"}} -->
 <section class="wp-block-group alignfull tmv-aufruf"><!-- wp:group {"className":"tmv-aufruf-zeile","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group tmv-aufruf-zeile"><!-- wp:group {"className":"tmv-aufruf-text","layout":{"type":"default"}} -->

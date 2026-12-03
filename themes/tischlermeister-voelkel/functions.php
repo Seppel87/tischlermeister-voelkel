@@ -20,7 +20,7 @@ function tmv_dateiversion(string $pfad): string
 
 // Zusatzmodule laden. Die Prüfung verhindert einen Seitenausfall, falls während eines
 // Deploys diese Datei schon oben ist, das Modul aber noch nicht.
-foreach (['inc/anfrage.php'] as $tmv_modul) {
+foreach (['inc/anfrage.php', 'inc/blog.php'] as $tmv_modul) {
     $tmv_pfad = get_theme_file_path($tmv_modul);
     if (is_readable($tmv_pfad)) {
         require_once $tmv_pfad;

@@ -984,6 +984,307 @@ a.tmv-textlink {
   color: var(--tmv-tinte);
 }
 
+/* ---------- Ratgeber (Blog, Artikel aus Teralios) ---------- */
+
+.tmv-inhalt .tmv-blog-kopf,
+.tmv-inhalt .tmv-blog-liste,
+.tmv-inhalt .tmv-blog-weitere,
+.tmv-inhalt .tmv-artikel {
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+
+.tmv-blog-innen {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.tmv-blog-kopf {
+  padding-bottom: 72px;
+}
+
+.tmv-blog-kopftext {
+  max-width: 760px;
+  margin-block-start: 28px;
+}
+
+.tmv-blog-kopftext h1 {
+  margin-block: 14px 0;
+}
+
+.tmv-blog-kopftext .tmv-lead {
+  margin-block: 20px 0;
+}
+
+.tmv-blog-liste,
+.tmv-blog-weitere {
+  padding-top: 88px;
+  padding-bottom: var(--tmv-abschnitt);
+}
+
+.tmv-blog-weitere {
+  background: var(--tmv-leinen);
+}
+
+.tmv-blog-weitere h2 {
+  margin-block: 12px 40px;
+}
+
+.tmv-blog-leer {
+  margin: 0;
+  color: var(--tmv-grau);
+}
+
+.tmv-blog-karten {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px 24px;
+}
+
+.tmv-blog-karte {
+  position: relative;
+  margin: 0;
+}
+
+.tmv-blog-karte > * {
+  margin: 0;
+}
+
+.tmv-blog-karte .tmv-bildrahmen img {
+  display: block;
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+.tmv-blog-karte:hover .tmv-bildrahmen img {
+  transform: scale(1.04);
+}
+
+.tmv-blog-meta {
+  margin-block-start: 20px;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tmv-grau);
+}
+
+.tmv-blog-karte > .tmv-blog-karte-titel {
+  margin-block-start: 8px;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 30px;
+}
+
+.tmv-blog-karte-titel a {
+  color: var(--tmv-tinte);
+  text-decoration: none;
+}
+
+.tmv-blog-karte-titel a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.tmv-blog-karte:hover .tmv-blog-karte-titel a {
+  color: var(--tmv-holz);
+}
+
+.tmv-blog-karte > .tmv-blog-karte-text {
+  margin-block-start: 10px;
+  color: var(--tmv-grau);
+}
+
+.tmv-blog-karte > .tmv-textlink {
+  display: inline-block;
+  margin-block-start: 14px;
+  font-size: 15px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-underline-offset 0.2s;
+}
+
+.tmv-blog-karte:hover > .tmv-textlink {
+  text-underline-offset: 7px;
+}
+
+/* Artikel */
+.tmv-artikel {
+  padding-top: 64px;
+  padding-bottom: 96px;
+}
+
+.tmv-artikel-bild {
+  margin: 0 0 48px;
+}
+
+.tmv-artikel-bild img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--tmv-leinen);
+}
+
+.tmv-artikel-text {
+  font-size: 18px;
+  line-height: 30px;
+}
+
+.tmv-artikel-text > :first-child {
+  margin-block-start: 0;
+}
+
+.tmv-artikel-text p,
+.tmv-artikel-text ul,
+.tmv-artikel-text ol,
+.tmv-artikel-text table,
+.tmv-artikel-text figure,
+.tmv-artikel-text blockquote {
+  margin: 0 0 24px;
+}
+
+.tmv-artikel-text h2 {
+  margin: 56px 0 16px;
+}
+
+.tmv-artikel-text h3,
+.tmv-artikel-text h4,
+.tmv-artikel-text h5 {
+  margin: 40px 0 12px;
+}
+
+.tmv-artikel-text ul,
+.tmv-artikel-text ol {
+  padding-left: 1.3em;
+}
+
+.tmv-artikel-text li {
+  margin-bottom: 6px;
+}
+
+.tmv-artikel-text li::marker {
+  color: var(--tmv-eiche);
+}
+
+.tmv-artikel-text a {
+  color: var(--tmv-holz);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.tmv-artikel-text a:hover {
+  color: var(--tmv-holz-tief);
+}
+
+.tmv-artikel-text strong {
+  font-weight: 600;
+  color: var(--tmv-tinte);
+}
+
+.tmv-artikel-text img,
+.tmv-artikel-text iframe {
+  max-width: 100%;
+}
+
+.tmv-artikel-text img {
+  height: auto;
+  border-radius: 4px;
+}
+
+.tmv-artikel-text table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.tmv-artikel-text .responsive-table-wrapper {
+  overflow-x: auto;
+}
+
+.tmv-artikel-text th,
+.tmv-artikel-text td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--tmv-linie);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tmv-artikel-text th {
+  font-weight: 600;
+  color: var(--tmv-tinte);
+  border-bottom-color: var(--tmv-eiche);
+}
+
+.tmv-artikel-text blockquote {
+  padding: 4px 0 4px 20px;
+  border-left: 2px solid var(--tmv-eiche);
+  font-style: normal;
+}
+
+.tmv-artikel-text code {
+  font-size: 0.9em;
+}
+
+.tmv-artikel-autor {
+  margin: 48px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--tmv-linie);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--tmv-grau);
+}
+
+@media (max-width: 1020px) {
+  .tmv-blog-karten {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .tmv-blog-karten {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .tmv-blog-kopf {
+    padding-bottom: 48px;
+  }
+
+  .tmv-blog-liste,
+  .tmv-blog-weitere {
+    padding-top: 56px;
+    padding-bottom: 72px;
+  }
+
+  .tmv-artikel {
+    padding-top: 40px;
+    padding-bottom: 64px;
+  }
+
+  .tmv-artikel-bild {
+    margin-bottom: 32px;
+  }
+
+  .tmv-artikel-text {
+    font-size: 17px;
+    line-height: 28px;
+  }
+
+  .tmv-artikel-text h2 {
+    margin-top: 40px;
+  }
+}
+
 /* ---------- Normale Unterseiten (Impressum, Datenschutz …) ---------- */
 
 .tmv-seite {

@@ -172,6 +172,12 @@ function tmv_blog_bilder_umschreiben(string $text, string $slug): string
     $text = (string) preg_replace('~(?:https?:)?//(?:www\.)?' . $host . '(?::\d+)?/blog/([a-z0-9-]+)/images/~i', $ziel . '$1/images/', $text);
     $text = (string) preg_replace('~(["\'(\s,])/blog/([a-z0-9-]+)/images/~i', '$1' . $ziel . '$2/images/', $text);
     $text = (string) preg_replace('~((?:src|href|srcset)=["\'])(?:\./)?images/~i', '$1' . $ziel . $slug . '/images/', $text);
+    // Teralios überschreibt Bilder unter gleichem Namen: Änderungsdatum anhängen, damit Browser das neue Bild laden
+    $ordner = tmv_blog_ordner();
+    $text   = (string) preg_replace_callback('~' . preg_quote($ziel, '~') . '([a-z0-9-]+)/images/([A-Za-z0-9._-]+)(?![A-Za-z0-9._?-])~', static function (array $m) use ($ordner): string {
+        $datei = $ordner . '/' . $m[1] . '/images/' . $m[2];
+        return is_file($datei) ? $m[0] . '?v=' . filemtime($datei) : $m[0];
+    }, $text);
     return $text;
 }
 

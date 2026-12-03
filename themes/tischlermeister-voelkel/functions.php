@@ -125,3 +125,21 @@ add_action('wp_head', static function (): void {
         )
         . '</script>' . "\n";
 }, 20);
+
+/**
+ * Favicon aus dem Monogramm „N“ (Corporate Design, Walnuss).
+ * Ist unter Design → Website-Icon ein eigenes Icon gesetzt, hat das Vorrang.
+ */
+function tmv_favicon(): void
+{
+    if (has_site_icon()) {
+        return;
+    }
+    $basis = get_theme_file_uri('assets/img/favicon/');
+    echo '<link rel="icon" href="' . esc_url($basis . 'favicon.ico') . '" sizes="32x32">' . "\n";
+    echo '<link rel="icon" type="image/png" href="' . esc_url($basis . 'icon-192.png') . '" sizes="192x192">' . "\n";
+    echo '<link rel="apple-touch-icon" href="' . esc_url($basis . 'apple-touch-icon.png') . '">' . "\n";
+}
+add_action('wp_head', 'tmv_favicon', 2);
+add_action('admin_head', 'tmv_favicon');
+add_action('login_head', 'tmv_favicon');

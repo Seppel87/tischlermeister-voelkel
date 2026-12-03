@@ -141,10 +141,19 @@ a.tmv-textlink {
   position: sticky;
   top: var(--wp-admin--admin-bar--height, 0px);
   z-index: 50;
+  border-bottom: 1px solid var(--tmv-linie);
+}
+
+/* Unschärfe-Hintergrund auf einer eigenen Ebene: Ein backdrop-filter direkt an der Kopfleiste
+   würde das aufgeklappte Handy-Menü (position: fixed) auf die Höhe der Kopfleiste beschneiden. */
+.tmv-kopfleiste::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgba(245, 243, 239, 0.94);
   -webkit-backdrop-filter: saturate(1.2) blur(10px);
   backdrop-filter: saturate(1.2) blur(10px);
-  border-bottom: 1px solid var(--tmv-linie);
 }
 
 .tmv-kopf-zeile {

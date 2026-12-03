@@ -1342,6 +1342,28 @@ a.tmv-textlink {
   }
 }
 
+/* Kopfzeile: zwischen Tablet und Handy-Menü (unter 600 px) bleibt alles in einer Zeile */
+@media (max-width: 960px) {
+  .tmv-hauptnav {
+    font-size: 14px;
+  }
+
+  .tmv-hauptnav .wp-block-navigation__container {
+    gap: 18px;
+  }
+
+  .tmv-hauptnav .tmv-nav-knopf .wp-block-navigation-item__content {
+    padding: 10px 14px;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 760px) {
+  .tmv-hauptnav .wp-block-navigation__responsive-container:not(.is-menu-open) .tmv-nav-neben {
+    display: none;
+  }
+}
+
 /* ---------- Handy ---------- */
 
 @media (max-width: 780px) {

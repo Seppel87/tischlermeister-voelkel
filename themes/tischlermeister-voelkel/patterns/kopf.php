@@ -15,11 +15,11 @@
 <!-- wp:navigation {"overlayMenu":"mobile","className":"tmv-hauptnav","layout":{"type":"flex","justifyContent":"right"}} -->
 <!-- wp:navigation-link {"label":"Leistungen","url":"<?php echo esc_url(home_url('/#leistungen')); ?>","kind":"custom","isTopLevelLink":true} /-->
 
-<!-- wp:navigation-link {"label":"Projekte","url":"<?php echo esc_url(home_url('/#projekte')); ?>","kind":"custom","isTopLevelLink":true} /-->
+<!-- wp:navigation-link {"label":"Projekte","url":"<?php echo esc_url(home_url('/#projekte')); ?>","kind":"custom","isTopLevelLink":true,"className":"tmv-nav-neben"} /-->
 
 <!-- wp:navigation-link {"label":"Über mich","url":"<?php echo esc_url(home_url('/#ueber-mich')); ?>","kind":"custom","isTopLevelLink":true} /-->
 
-<!-- wp:navigation-link {"label":"Ablauf","url":"<?php echo esc_url(home_url('/#ablauf')); ?>","kind":"custom","isTopLevelLink":true} /-->
+<!-- wp:navigation-link {"label":"Ablauf","url":"<?php echo esc_url(home_url('/#ablauf')); ?>","kind":"custom","isTopLevelLink":true,"className":"tmv-nav-neben"} /-->
 
 <!-- wp:navigation-link {"label":"Ratgeber","url":"<?php echo esc_url(home_url('/blog/')); ?>","kind":"custom","isTopLevelLink":true} /-->
 

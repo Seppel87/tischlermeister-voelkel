@@ -238,6 +238,9 @@ function tmv_blog_artikel(string $slug): ?array
 
     $inhalt = trim(tmv_blog_div($html, '<div class="tt-blog-content">'));
     $inhalt = tmv_blog_bilder_umschreiben($inhalt, $slug);
+    // Eigene Links von http:// auf die Adresse der Website (https) stellen
+    $eigener_host = preg_quote((string) wp_parse_url(home_url(), PHP_URL_HOST), '~');
+    $inhalt = (string) preg_replace('~http://(?:www\\.)?' . $eigener_host . '~i', untrailingslashit(home_url()), $inhalt);
     // Eingebettete Stile von Teralios würden die Gestaltung der Website überschreiben
     $inhalt = (string) preg_replace('~<style\b[^>]*>.*?</style>~si', '', $inhalt);
 

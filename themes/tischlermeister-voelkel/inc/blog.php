@@ -236,14 +236,66 @@ function tmv_blog_artikel(string $slug): ?array
         }
     }
 
+    $lesezeit = $spans[2] ?? '';
+
+    // Standardvorlage von Teralios: <div class="meta"><span>📅 3. Dezember 2026</span><span>⏱️ 6 Min. Lesezeit</span>…</div>
+    if (!$spans && preg_match('~<div class="meta">(.*?)</div>~si', $html, $m) && preg_match_all('~<span>(.*?)</span>~si', $m[1], $mm)) {
+        foreach ($mm[1] as $s) {
+            $s = trim((string) preg_replace('/^[^\p{L}\p{N}]+/u', '', html_entity_decode(wp_strip_all_tags($s), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+            if (preg_match('/^(\d{1,2})\.\s*(\p{L}+)\s+(\d{4})$/u', $s, $d)) {
+                for ($monat = 1; $monat <= 12; $monat++) {
+                    if (tmv_blog_monat($monat) === $d[2] && empty($ld['datePublished'])) {
+                        $zeit = gmmktime(12, 0, 0, $monat, (int) $d[1], (int) $d[3]);
+                    }
+                }
+            } elseif (stripos($s, 'Lesezeit') !== false) {
+                $lesezeit = $s;
+            }
+        }
+    }
+    $kurz = $feld('~<div class="summary">(.*?)</div>~si');
+
     $inhalt = trim(tmv_blog_div($html, '<div class="tt-blog-content">'));
+    if ($inhalt === '' && preg_match('~<article\b[^>]*>(.*)</article>~si', $html, $m)) {
+        $inhalt = trim($m[1]);
+    }
+    // <code> um Adressen und Wörter auflösen, eigene Links nicht in neuem Fenster öffnen
+    $inhalt = (string) preg_replace('~<code\b[^>]*>(.*?)</code>~si', '$1', $inhalt);
+    $eigen  = preg_quote((string) wp_parse_url(home_url(), PHP_URL_HOST), '~');
+    $inhalt = (string) preg_replace_callback('~<a\b[^>]*>~i', static function (array $a) use ($eigen): string {
+        if (!preg_match('~href="(?:/|https?://(?:www\.)?' . $eigen . ')~i', $a[0])) {
+            return $a[0];
+        }
+        return (string) preg_replace('~\s(?:target|rel)="[^"]*"~i', '', $a[0]);
+    }, $inhalt);
     $inhalt = tmv_blog_bilder_umschreiben($inhalt, $slug);
     // Eigene Links von http:// auf die Adresse der Website (https) stellen
     $eigener_host = preg_quote((string) wp_parse_url(home_url(), PHP_URL_HOST), '~');
-    $inhalt = (string) preg_replace('~http://(?:www\\.)?' . $eigener_host . '~i', untrailingslashit(home_url()), $inhalt);
+    $inhalt = (string) preg_replace('~http://(?:www\\.)?' . $eigener_host . '(?::\\d+)?~i', untrailingslashit(home_url()), $inhalt);
+    // Von Teralios eingebettete YouTube-Videos entfernen (fremde Inhalte, setzen ohne Einwilligung Cookies)
+    $inhalt = (string) preg_replace('~<div\b[^>]*>\s*<iframe\b[^>]*youtube[^>]*>.*?</iframe>\s*</div>~si', '', $inhalt);
+    $inhalt = (string) preg_replace('~<iframe\b[^>]*youtube[^>]*>.*?</iframe>~si', '', $inhalt);
     // Eingebettete Stile von Teralios würden die Gestaltung der Website überschreiben
     $inhalt = (string) preg_replace('~<style\b[^>]*>.*?</style>~si', '', $inhalt);
 
+    // Ohne strukturierte Daten in der Datei ein eigenes Article-Schema bauen
+    if (!$ld) {
+        $ld = [
+            '@context'         => 'https://schema.org',
+            '@type'            => 'BlogPosting',
+            'headline'         => $titel,
+            'description'      => $beschreibung,
+            'datePublished'    => gmdate('c', $zeit),
+            'dateModified'     => gmdate('c', max($zeit, (int) filemtime($datei))),
+            'author'           => ['@type' => 'Person', 'name' => 'Manuel Völkel', 'jobTitle' => 'Tischlermeister'],
+            'publisher'        => ['@type' => 'Organization', 'name' => get_bloginfo('name'), 'url' => home_url('/')],
+            'mainEntityOfPage' => home_url('/blog/' . $slug . '/'),
+            'inLanguage'       => 'de-DE',
+        ];
+        if ($bild !== '') {
+            $ld['image'] = $bild;
+        }
+    }
     if ($ld) {
         $ld = json_decode(tmv_blog_bilder_umschreiben((string) wp_json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $slug), true) ?: [];
     }
@@ -260,7 +312,8 @@ function tmv_blog_artikel(string $slug): ?array
         'datum'         => gmdate('Y-m-d', $zeit),
         'datum_anzeige' => gmdate('j', $zeit) . '. ' . tmv_blog_monat((int) gmdate('n', $zeit)) . ' ' . gmdate('Y', $zeit),
         'autor'         => !empty($ld['author']['name']) ? (string) $ld['author']['name'] : 'Manuel Völkel',
-        'lesezeit'      => $spans[2] ?? '',
+        'lesezeit'      => $lesezeit,
+        'kurz'          => $kurz,
         'stichworte'    => $feld('~<meta\s+name=["\']keywords["\']\s+content=["\'](.*?)["\']~si'),
         'ld'            => $ld,
     ];
@@ -399,7 +452,7 @@ function tmv_blog_artikel_html(array $a): string
         ['Startseite' => home_url('/'), 'Ratgeber' => home_url('/blog/'), tmv_blog_kuerzen($a['titel'], 48) => ''],
         $meta,
         $a['titel'],
-        ''
+        $a['kurz']
     );
 
     $html .= '<article class="tmv-artikel">';

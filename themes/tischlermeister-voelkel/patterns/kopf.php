@@ -21,6 +21,8 @@
 
 <!-- wp:navigation-link {"label":"Ablauf","url":"<?php echo esc_url(home_url('/#ablauf')); ?>","kind":"custom","isTopLevelLink":true} /-->
 
+<!-- wp:navigation-link {"label":"Ratgeber","url":"<?php echo esc_url(home_url('/blog/')); ?>","kind":"custom","isTopLevelLink":true} /-->
+
 <!-- wp:navigation-link {"label":"Anfragen","url":"<?php echo esc_url(home_url('/#kontakt')); ?>","kind":"custom","isTopLevelLink":true,"className":"tmv-nav-knopf"} /-->
 <!-- /wp:navigation --></div>
 <!-- /wp:group --></div>

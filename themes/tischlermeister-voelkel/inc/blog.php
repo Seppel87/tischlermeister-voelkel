@@ -522,6 +522,20 @@ add_shortcode('tmv_blog_passend', static function ($atts): string {
         . '</div></section>';
 });
 
+// [tmv_blog_neueste anzahl="3"] – die neuesten Beiträge (Startseite), nichts, solange es keine gibt
+add_shortcode('tmv_blog_neueste', static function ($atts): string {
+    $atts = shortcode_atts(['anzahl' => 3], (array) $atts);
+    $neue = array_slice(tmv_blog_alle(), 0, max(1, (int) $atts['anzahl']));
+    if (!$neue) {
+        return '';
+    }
+    return '<section id="ratgeber" class="alignfull has-global-padding tmv-blog-weitere tmv-blog-start"><div class="tmv-blog-innen">'
+        . '<p class="tmv-dachzeile">Ratgeber</p><h2>Wissen aus der Werkstatt</h2>'
+        . tmv_blog_karten($neue)
+        . '<p class="tmv-blog-alle"><a class="tmv-textlink" href="' . esc_url(home_url('/blog/')) . '">Alle Beiträge im Ratgeber</a></p>'
+        . '</div></section>';
+});
+
 /* ------------------------------------------------------------------------
  * Titel, Beschreibung, strukturierte Daten (Yoast)
  * --------------------------------------------------------------------- */

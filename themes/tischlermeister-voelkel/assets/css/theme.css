@@ -1030,6 +1030,14 @@ a.tmv-textlink {
   margin-block: 12px 40px;
 }
 
+.tmv-blog-start {
+  background: var(--tmv-papier);
+}
+
+.tmv-blog-alle {
+  margin: 48px 0 0;
+}
+
 .tmv-blog-leer {
   margin: 0;
   color: var(--tmv-grau);

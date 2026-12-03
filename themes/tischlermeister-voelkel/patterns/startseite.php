@@ -17,4 +17,8 @@
 
 <!-- wp:pattern {"slug":"tmv/ablauf"} /-->
 
+<!-- wp:shortcode -->
+[tmv_blog_neueste]
+<!-- /wp:shortcode -->
+
 <!-- wp:pattern {"slug":"tmv/kontakt"} /-->

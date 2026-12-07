@@ -143,3 +143,12 @@ function tmv_favicon(): void
 add_action('wp_head', 'tmv_favicon', 2);
 add_action('admin_head', 'tmv_favicon');
 add_action('login_head', 'tmv_favicon');
+
+// Die Seite „Holztreppen“ gibt es nicht mehr: alte Adresse führt zur Küche.
+add_action('template_redirect', static function (): void {
+    $pfad = trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+    if ($pfad === 'holztreppen') {
+        wp_safe_redirect(home_url('/kueche-vom-tischler/'), 301);
+        exit;
+    }
+}, 1);

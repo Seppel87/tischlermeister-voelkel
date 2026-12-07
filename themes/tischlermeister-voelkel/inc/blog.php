@@ -10,7 +10,7 @@
  * - /blog/                 WordPress-Seite „Ratgeber“ (Slug blog) mit [tmv_blog]: Übersicht
  * - /blog/<slug>/          dieselbe Seite, [tmv_blog] zeigt dann den Artikel
  * - /blog/sitemap.xml      Sitemap der Artikel, im Sitemap-Index von Yoast eingetragen
- * - [tmv_blog_passend leistung="holztreppen"]  passende Artikel auf Leistungsseiten
+ * - [tmv_blog_passend leistung="kueche-vom-tischler"]  passende Artikel auf Leistungsseiten
  *   (gibt nichts aus, solange kein passender Artikel da ist)
  *
  * Sicherheitsnetz: Lässt sich aus einer Datei kein Artikeltext lesen (z. B. weil Teralios
@@ -38,7 +38,6 @@ function tmv_blog_leistungen(): array
 {
     return [
         'einbauschrank-nach-mass' => ['titel' => 'Einbauschrank nach Maß', 'worte' => ['einbauschrank', 'schrank', 'dachschräge', 'nische', 'stauraum']],
-        'holztreppen'             => ['titel' => 'Holztreppen', 'worte' => ['treppe']],
         'kueche-vom-tischler'     => ['titel' => 'Küche vom Tischler', 'worte' => ['küche']],
         'moebel-restaurieren'     => ['titel' => 'Möbel restaurieren', 'worte' => ['restaur', 'antik', 'ölen', 'aufarbeit']],
         'moebel-nach-mass'        => ['titel' => 'Möbel nach Maß', 'worte' => ['möbel', 'holzart', 'eiche', 'buche', 'massivholz', 'tisch', 'regal']],
@@ -495,8 +494,8 @@ function tmv_blog_liste_html(): string
     $html = tmv_blog_seitenkopf(
         ['Startseite' => home_url('/'), 'Ratgeber' => ''],
         'Ratgeber',
-        'Ratgeber rund um Holz, Möbel und Treppen',
-        'Wissen aus der Werkstatt: Was Möbel nach Maß, Einbauschränke, Küchen und Holztreppen kosten, worauf es bei der Planung ankommt und wie Holz lange schön bleibt.'
+        'Ratgeber rund um Holz, Möbel und Küchen',
+        'Wissen aus der Werkstatt: Was Möbel nach Maß, Einbauschränke und Küchen kosten, worauf es bei der Planung ankommt und wie Holz lange schön bleibt.'
     );
     $alle  = tmv_blog_alle();
     $html .= '<section class="alignfull has-global-padding tmv-blog-liste"><div class="tmv-blog-innen">';
@@ -513,7 +512,7 @@ add_shortcode('tmv_blog', static function (): string {
     return tmv_blog_liste_html();
 });
 
-// [tmv_blog_passend leistung="holztreppen" anzahl="3"] – nichts, solange kein passender Artikel da ist
+// [tmv_blog_passend leistung="kueche-vom-tischler" anzahl="3"] – nichts, solange kein passender Artikel da ist
 add_shortcode('tmv_blog_passend', static function ($atts): string {
     $atts       = shortcode_atts(['leistung' => '', 'worte' => '', 'anzahl' => 3], (array) $atts);
     $leistungen = tmv_blog_leistungen();

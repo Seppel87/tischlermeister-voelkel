@@ -18,7 +18,7 @@ $tmv_bild = get_theme_file_uri('assets/img/platzhalter/');
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Vom einzelnen Möbelstück bis zum kompletten Einbau: Jedes Stück wird für seinen Platz gebaut. Auch eine <a href="<?php echo esc_url(home_url('/kueche-vom-tischler/')); ?>">Küche vom Tischler</a> und <a href="<?php echo esc_url(home_url('/holztreppen/')); ?>">Holztreppen</a> entstehen in meiner Werkstatt.</p>
+<p>Vom einzelnen Möbelstück bis zum kompletten Einbau: Jedes Stück wird für seinen Platz gebaut. Auch Ihre <a href="<?php echo esc_url(home_url('/kueche-vom-tischler/')); ?>">Küche</a> plane, baue und gestalte ich.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -51,7 +51,7 @@ $tmv_bild = get_theme_file_uri('assets/img/platzhalter/');
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Einbauschränke nach Maß, Treppen und Verkleidungen. Sauber angepasst, auch unter der Dachschräge und bis in die letzte Ecke.</p>
+<p>Einbauschränke nach Maß und Verkleidungen. Sauber angepasst, auch unter der Dachschräge und bis in die letzte Ecke.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"tmv-textlink"} -->

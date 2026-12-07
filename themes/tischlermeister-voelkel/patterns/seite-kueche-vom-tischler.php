@@ -20,11 +20,11 @@ $tmv_bild = get_theme_file_uri('assets/img/platzhalter/');
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1} -->
-<h1 class="wp-block-heading">Küche vom Tischler – nach Maß und aus massivem Holz</h1>
+<h1 class="wp-block-heading">Küche vom Tischler – planen, aufbauen und gestalten</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"tmv-lead"} -->
-<p class="tmv-lead">Eine Küche nach Maß richtet sich nach Ihrem Raum und danach, wie Sie kochen. Ich plane und baue sie in meiner Werkstatt im Raum Bautzen und baue sie bei Ihnen ein.</p>
+<p class="tmv-lead">Eine Küche nach Maß richtet sich nach Ihrem Raum und danach, wie Sie kochen. Ich plane, baue und gestalte Küchen im Raum Bautzen – vom ersten Entwurf bis zum fertigen Einbau.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
@@ -42,6 +42,54 @@ $tmv_bild = get_theme_file_uri('assets/img/platzhalter/');
 <div class="wp-block-column is-vertically-aligned-center"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"tmv-hero-bild"} -->
 <figure class="wp-block-image size-full tmv-hero-bild"><img src="<?php echo esc_url($tmv_bild . 'hero-hobel.jpg'); ?>" alt="Hände führen einen Hobel über ein Eichenbrett auf der Hobelbank"/></figure>
 <!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","align":"full","className":"tmv-abschnitt","layout":{"type":"constrained","contentSize":"1200px"}} -->
+<section class="wp-block-group alignfull tmv-abschnitt"><!-- wp:group {"className":"tmv-kopf-block","layout":{"type":"default"}} -->
+<div class="wp-block-group tmv-kopf-block"><!-- wp:paragraph {"className":"tmv-dachzeile"} -->
+<p class="tmv-dachzeile">Küchen vom Tischlermeister</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Küche planen, aufbauen und gestalten</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Von der ersten Idee bis zur fertigen Küche haben Sie einen Ansprechpartner.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:columns {"className":"tmv-liste-3"} -->
+<div class="wp-block-columns tmv-liste-3"><!-- wp:column {"className":"tmv-listenpunkt"} -->
+<div class="wp-block-column tmv-listenpunkt"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Küche planen</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Ich messe auf, höre zu, wie Sie kochen, und plane die Küche für Ihren Raum.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"className":"tmv-listenpunkt"} -->
+<div class="wp-block-column tmv-listenpunkt"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Küche aufbauen</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Ich baue Ihre Küche fachgerecht auf und passe sie an Wände, Nischen und Anschlüsse an.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"className":"tmv-listenpunkt"} -->
+<div class="wp-block-column tmv-listenpunkt"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Küche gestalten</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Fronten, Holz, Farben und Griffe stimmen wir so ab, dass die Küche zu Ihrem Zuhause passt.</p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></section>
 <!-- /wp:group -->

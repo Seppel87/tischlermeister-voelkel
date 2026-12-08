@@ -152,3 +152,14 @@ add_action('template_redirect', static function (): void {
         exit;
     }
 }, 1);
+
+// Frühere Domain: jede Adresse führt auf dieselbe Seite unter der heutigen Adresse.
+add_action('template_redirect', static function (): void {
+    $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+    $host = (string) preg_replace('~^www\.|:\d+$~', '', $host);
+    $ziel = strtolower((string) wp_parse_url(home_url(), PHP_URL_HOST));
+    if ($host === 'tischlermeister-voelkel.de' && $ziel !== '' && $ziel !== $host) {
+        wp_redirect(home_url((string) ($_SERVER['REQUEST_URI'] ?? '/')), 301);
+        exit;
+    }
+}, 0);

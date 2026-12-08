@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
 /** Empfänger der Anfragen. Lässt sich bei Bedarf per Filter ändern. */
 function tmv_anfrage_empfaenger(): string
 {
-    return (string) apply_filters('tmv_anfrage_empfaenger', 'info@tischlermeister-voelkel.de');
+    return (string) apply_filters('tmv_anfrage_empfaenger', 'info@naturholzhandwerk-voelkel.de');
 }
 
 const TMV_ANFRAGE_MAX_FOTO = 10 * 1024 * 1024;

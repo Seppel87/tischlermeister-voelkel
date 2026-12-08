@@ -26,7 +26,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"tmv-mail"} -->
-<p class="tmv-mail"><a href="mailto:info@tischlermeister-voelkel.de">info@tischlermeister-voelkel.de</a></p>
+<p class="tmv-mail"><a href="mailto:info@naturholzhandwerk-voelkel.de">info@naturholzhandwerk-voelkel.de</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

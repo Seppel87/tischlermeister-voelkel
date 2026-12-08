@@ -227,6 +227,8 @@ function tmv_blog_artikel(string $slug): ?array
     if ($bild === '' && !empty($ld['image'])) {
         $bild = is_array($ld['image']) ? (string) ($ld['image']['url'] ?? reset($ld['image'])) : (string) $ld['image'];
     }
+    // Bildadresse der früheren Domain auf die heutige Adresse stellen, dann auf den Ordner umschreiben
+    $bild = (string) preg_replace('~^https?://(?:www\\.)?tischlermeister-voelkel\\.de~i', untrailingslashit(home_url()), $bild);
     $bild = tmv_blog_bilder_umschreiben($bild, $slug);
 
     $zeit = !empty($ld['datePublished']) ? strtotime((string) $ld['datePublished']) : false;

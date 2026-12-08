@@ -24,7 +24,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Manuel Völkel · Tischlermeister<br>[Straße und Hausnummer]<br>[PLZ Ort]</p>
+<p>Manuel Völkel · Tischlermeister<br>Töpferstraße 6<br>02681 Schirgiswalde-Kirschau</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

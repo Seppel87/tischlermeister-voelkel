@@ -266,6 +266,8 @@ function tmv_blog_artikel(string $slug): ?array
     }
     // <code> um Adressen und Wörter auflösen, eigene Links nicht in neuem Fenster öffnen
     $inhalt = (string) preg_replace('~<code\b[^>]*>(.*?)</code>~si', '$1', $inhalt);
+    // Links auf die frühere Domain zeigen auf die heutige Adresse der Website
+    $inhalt = (string) preg_replace('~https?://(?:www\\.)?tischlermeister-voelkel\\.de(?::\\d+)?~i', untrailingslashit(home_url()), $inhalt);
     $eigen  = preg_quote((string) wp_parse_url(home_url(), PHP_URL_HOST), '~');
     $inhalt = (string) preg_replace_callback('~<a\b[^>]*>~i', static function (array $a) use ($eigen): string {
         if (!preg_match('~href="(?:/|https?://(?:www\.)?' . $eigen . ')~i', $a[0])) {

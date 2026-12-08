@@ -163,3 +163,20 @@ add_action('template_redirect', static function (): void {
         exit;
     }
 }, 0);
+
+/**
+ * Pflege durch den Inhaber: Wer die Seite als Redakteur bearbeitet, kann Texte ändern
+ * und Bilder tauschen, aber keine Abschnitte verschieben, löschen oder umbauen.
+ * Administratoren behalten den vollen Editor.
+ */
+add_filter('block_editor_settings_all', static function (array $einstellungen, $kontext): array {
+    if (current_user_can('edit_theme_options')) {
+        return $einstellungen;
+    }
+    if (!empty($kontext->post) && $kontext->post->post_type === 'page') {
+        $einstellungen['templateLock']  = 'contentOnly';
+        $einstellungen['canLockBlocks'] = false;
+        $einstellungen['codeEditingEnabled'] = false;
+    }
+    return $einstellungen;
+}, 10, 2);

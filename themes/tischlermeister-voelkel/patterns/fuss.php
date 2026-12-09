@@ -44,7 +44,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><a href="<?php echo esc_url(home_url('/blog/')); ?>">Ratgeber</a><br><a href="<?php echo esc_url(home_url('/impressum/')); ?>">Impressum</a><br><a href="<?php echo esc_url(home_url('/datenschutz/')); ?>">Datenschutz</a></p>
+<p><a href="<?php echo esc_url(function_exists('tmv_ratgeber_url') ? tmv_ratgeber_url() : home_url('/ratgeber/')); ?>">Ratgeber</a><br><a href="<?php echo esc_url(home_url('/impressum/')); ?>">Impressum</a><br><a href="<?php echo esc_url(home_url('/datenschutz/')); ?>">Datenschutz</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
